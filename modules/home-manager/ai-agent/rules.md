@@ -38,3 +38,7 @@
 - リポジトリは ghq で `~/ghq/github.com/<owner>/<repo>` に置く。
 - nuage の各リポジトリの役割と依存は、`~/ghq/github.com/k-wa-wa/nuage-workspace/AGENTS.md` の地図を見る。
 - Orca のワークスペースは `~/orca/workspaces/<repo>/<name>` にある git worktree なので、他のリポジトリを `../` で指せない。上の絶対パスを使う。
+
+## GitHub
+
+- bot として PR を作成するときは、`--reviewer k-wa-wa` を指定して `k-wa-wa` をレビュワーに設定する。
