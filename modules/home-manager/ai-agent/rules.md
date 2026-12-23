@@ -41,4 +41,4 @@
 
 ## GitHub
 
-- bot の PR のレビュワーは `k-wa-wa` とする。PR 作成時には付けず、レビュー・修正・CI まで含む作業がすべて終わり、人間に渡す時点で `gh pr edit <番号> --add-reviewer k-wa-wa` で付ける。autopilot で動く担当は、レビュワーを付ける時機について autopilot のプロンプトの指示に従う。
+- bot の PR のレビュワーは `k-wa-wa` とする。PR 作成時には付けず、レビュー・修正・CI を含む作業が終わった時点、または needs-human や CI 失敗・上限到達などで人間に渡す時点で `gh api -X POST repos/<owner>/<repo>/pulls/<番号>/requested_reviewers -f 'reviewers[]=k-wa-wa'` で付ける。autopilot で動く担当は、レビュワーを付ける時機について autopilot のプロンプトの指示に従い、プロンプトに指示が無ければ要約担当が最後に付ける。
