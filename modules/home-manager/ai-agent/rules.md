@@ -41,10 +41,4 @@
 
 ## GitHub
 
-- bot が作成した PR には、レビュワーとして `k-wa-wa` を追加する。`gh pr create` の実行時には追加しない。追加する担当と時点は次のとおりとする。
-  - autopilot の中で動いているとき: 要約担当だけが、要約を PR にコメントした後に追加する。ほかの担当は追加しない。
-  - autopilot の外で動いているとき: PR を作成したエージェントが、人間に作業の終了を報告する直前に追加する。作業を途中で止めて人間に判断を求めるときも、その報告の直前に追加する。
-- レビュワーは次のコマンドで追加する。`gh pr edit --add-reviewer` は、bot のトークンに `read:org` 権限が無く失敗するので使わない。
-  ```bash
-  gh api -X POST repos/<owner>/<repo>/pulls/<PR番号>/requested_reviewers -f 'reviewers[]=k-wa-wa'
-  ```
+- bot の PR には、人間に作業の終了か中断を報告する直前に、`gh api -X POST repos/<owner>/<repo>/pulls/<番号>/requested_reviewers -f 'reviewers[]=k-wa-wa'` でレビュワーを追加する。autopilot では要約担当だけが追加する。
